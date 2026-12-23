@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Bus, acquireBus, releaseBus } from '../driver/bus.js';
 import { Channel } from '../driver/channel.js';
-import { Receiver } from '../driver/receiver.js';
+import { Receiver, eqLabel } from '../driver/receiver.js';
 import { Scanner, planSweep } from '../driver/scan.js';
 import { findChannels } from '../driver/discover.js';
 import { FakePort } from '../driver/fake/fake-bus.js';
@@ -308,6 +308,13 @@ test('a receiver reports its channels, and a channel that is off comes back', as
   const freq = props.filter((p) => p.id === 'frequency');
   assert.deepEqual(freq.find((p) => p.channelIndex === 1).value, { type: 'number', min: 620, max: 644, step: 0.025, unit: 'MHz' });
   assert.ok(!props.some((p) => ['eq', 'antenna', 'encryption'].includes(p.id)), 'the ACT-700 has none of these');
+  const sq = props.find((p) => p.id === 'squelch' && p.channelIndex === 1).value;
+  assert.deepEqual(sq.options, [0, 1, 2, 3, 4, 5]);
+  assert.deepEqual([sq.labels['0'], sq.labels['2'], sq.labels['5']], ['0 \u2013 6 dB\u00b5V (most sensitive)', '2 \u2013 19.6 dB\u00b5V', '5 \u2013 40 dB\u00b5V (least sensitive)']);
+  const grp = props.find((p) => p.id === 'group' && p.channelIndex === 1).value;
+  assert.deepEqual([grp.options.length, grp.labels['12']], [12, 'Group 12']);
+  assert.equal(props.find((p) => p.id === 'channel' && p.channelIndex === 1).value.options.length, 16);
+  assert.deepEqual(props.filter((p) => p.scope === 'device').map((p) => p.id), ['receiver', 'port']);
   await r.set({ propertyId: 'mute', channelIndex: 2, value: true });
   assert.equal(port.channel(10).mute, true);
   assert.equal(state.get('mute/2'), true);
@@ -331,5 +338,19 @@ test('a receiver with no channel answering does not open', async () => {
   const bus = await busOn(port);
   const r = new Receiver({ bus, model: MODELS.find((m) => m.id === 'act-818'), ids: [7], report: () => {} });
   await assert.rejects(r.open(), /no receiver channel answers at ID 07/);
+  await bus.close();
+});
+
+test('EQ presets are offered by the names on the receiver display', async () => {
+  assert.deepEqual([eqLabel(0), eqLabel(8), eqLabel(9), eqLabel(12)], ['EQ-00 (factory preset)', 'EQ-08 (factory preset)', 'EQ-09 (custom, from PC software)', 'EQ-12']);
+  const port = new FakePort([{ id: 1, series: SERIES.ACT8 }]);
+  const bus = await busOn(port);
+  const r = new Receiver({ bus, model: MODELS.find((m) => m.id === 'act-818'), ids: [1], report: () => {}, timing: { meterMs: 50 } });
+  await r.open();
+  const props = r.properties();
+  const eq = props.find((p) => p.id === 'eq' && p.channelIndex === 1).value;
+  assert.deepEqual([eq.type, eq.options.length], ['enum', 10]);
+  assert.deepEqual(props.find((p) => p.id === 'antenna').value.labels, { unset: 'Not set here', diversity: 'Automatic switching', a: 'Antenna A only', b: 'Antenna B only' });
+  await r.close();
   await bus.close();
 });

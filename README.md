@@ -50,14 +50,30 @@ receivers by hand.
 
 ## Settings
 
-Per channel: name (six characters), mute, frequency (25 kHz steps inside the receiver's band), preset
-group and channel, squelch, and where the receiver has them antenna (Diversity, A, B), encryption and EQ.
+Per channel, each offered in the receiver's own terms:
+
+| Setting | Choices |
+| --- | --- |
+| Name | six characters |
+| Mute | Live or Muted |
+| Frequency | 25 kHz steps inside the receiver's band |
+| Group, Channel | the preset frequencies, as many groups and channels as the receiver has |
+| Squelch | levels 0 to 5, each shown with the signal it opens at: 6 dBµV (most sensitive) up to 40 dBµV |
+| Antenna (ACT-800, ACT-600) | Automatic switching, Antenna A only, Antenna B only |
+| Encryption (ACT-800, ACT-600) | On or Off |
+| EQ preset (ACT-800) | EQ-00 to EQ-09 as on the receiver's display; EQ-09 is the custom preset written from PC software |
+| ACT Sync | sends the channel's frequency to the transmitter held at the receiver's ACT window |
 
 - **Identify** flashes the squelch bar on the receiver's display for five seconds.
-- **ACT Sync** sends the channel's frequency to the transmitter held at the receiver's ACT window. It
-  takes up to fifteen seconds; level reading on the whole port waits meanwhile.
-- The antenna setting cannot be read from a receiver: it shows "Not set here" until it is set from
-  SoundBase, and after that what was last set.
+- **ACT Sync** takes up to fifteen seconds; level reading on the whole port waits meanwhile. After
+  changing encryption, sync again so the transmitter gets the new key.
+- Antenna A only and B only are for checking one antenna during setup; a receiver goes back to
+  automatic switching when it restarts. The setting cannot be read from a receiver: it shows "Not set
+  here" until it is set from SoundBase, and after that what was last set.
+- MIPRO does not publish what the factory EQ presets sound like, so they are listed by number.
+
+The Device tab shows the receiver's serial port and channel IDs. A receiver has no settings of its
+own: everything belongs to a channel.
 
 ## Scanning
 

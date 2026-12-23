@@ -11,7 +11,7 @@
 
 import { Channel } from './channel.js';
 import {
-  idText, twoReadings, hasAntennaChoice, hasEncryption, hasEq, dbuvToDbm, SERIES_NAME,
+  idText, twoReadings, hasAntennaChoice, hasEncryption, hasEq, dbuvToDbm, squelchDbuv, SERIES_NAME,
   MIN_MHZ, MAX_MHZ, MAX_GROUP, MAX_EQ, DEFAULT_SQUELCH_MAX, NAME_LENGTH,
 } from './wire.js';
 import { key } from './models.js';
@@ -22,6 +22,33 @@ const BATTERY_BARS = 5;
 
 const two = (n) => String(n).padStart(2, '0');
 const half = (v) => Math.round(v * 2) / 2;
+
+// ---------------------------------------------------------------- how settings are offered
+
+const DEFAULT_CHANNELS = 16;
+/** The presets the receivers show as EQ-00 to EQ-09. */
+const EQ_PRESETS = 10;
+const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+const choices = (options, label) => ({ type: 'enum', options, labels: Object.fromEntries(options.map((o) => [String(o), label(o)])) });
+
+const groupChoices = (n) => choices(range(1, n), (g) => `Group ${g}`);
+const channelChoices = (n) => choices(range(1, n), (c) => `Channel ${c}`);
+
+/** A squelch level with the signal it opens at. Each step up makes the receiver less sensitive. */
+export function squelchLabel(level, max) {
+  const at = `${level} \u2013 ${Number(squelchDbuv(level).toFixed(1))} dB\u00b5V`;
+  if (level === 0) return `${at} (most sensitive)`;
+  return level === max ? `${at} (least sensitive)` : at;
+}
+const squelchChoices = (max) => choices(range(0, max), (l) => squelchLabel(l, max));
+
+/** An EQ preset as the receiver's own display names it. The last of the ten is the one written from a computer. */
+export function eqLabel(n) {
+  const name = `EQ-${String(n).padStart(2, '0')}`;
+  if (n === EQ_PRESETS - 1) return `${name} (custom, from PC software)`;
+  return n < EQ_PRESETS ? `${name} (factory preset)` : name;
+}
+const eqChoices = (max) => choices(range(0, max), eqLabel);
 
 export class Receiver {
   /**
@@ -198,34 +225,42 @@ export class Receiver {
     });
     const list = [
       rw('channelName', 'Name', 'channel', 'channelName', { type: 'string', maxLength: NAME_LENGTH }),
-      rw('mute', 'Mute', 'channel', 'mute', { type: 'boolean' }),
+      rw('mute', 'Mute', 'channel', 'mute', { type: 'boolean', labels: { true: 'Muted', false: 'Live' } }),
       rw('identify', 'Identify', 'channel', key('locate'), { type: 'boolean' }, { role: 'identify' }),
       rw('frequency', 'Frequency', 'tuning', 'frequency', { type: 'number', min: MIN_MHZ, max: MAX_MHZ, step: 0.025, unit: 'MHz' }),
-      rw('group', 'Group', 'preset', key('group'), { type: 'number', min: 1, max: MAX_GROUP, step: 1 }),
-      rw('channel', 'Channel', 'preset', key('channel'), { type: 'number', min: 1, max: 60, step: 1 }),
-      rw('squelch', 'Squelch', 'rf', key('squelch'), { type: 'number', min: 0, max: DEFAULT_SQUELCH_MAX, step: 1 }),
+      rw('group', 'Group', 'preset', key('group'), groupChoices(MAX_GROUP)),
+      rw('channel', 'Channel', 'preset', key('channel'), channelChoices(DEFAULT_CHANNELS)),
+      rw('squelch', 'Squelch', 'rf', key('squelch'), squelchChoices(DEFAULT_SQUELCH_MAX)),
     ];
     if (hasAntennaChoice(series)) {
       list.push(rw('antenna', 'Antenna', 'rf', key('antenna'), {
-        type: 'enum', options: ['unset', 'diversity', 'a', 'b'], labels: { unset: 'Not set here', diversity: 'Diversity', a: 'A', b: 'B' },
+        type: 'enum', options: ['unset', 'diversity', 'a', 'b'],
+        labels: { unset: 'Not set here', diversity: 'Automatic switching', a: 'Antenna A only', b: 'Antenna B only' },
       }));
     }
-    if (hasEncryption(series)) list.push(rw('encryption', 'Encryption', 'rf', key('encryption'), { type: 'boolean' }));
-    if (hasEq(series)) list.push(rw('eq', 'EQ', 'audio', key('eq'), { type: 'number', min: 0, max: MAX_EQ, step: 1 }));
+    if (hasEncryption(series)) list.push(rw('encryption', 'Encryption', 'rf', key('encryption'), { type: 'boolean', labels: { true: 'On', false: 'Off' } }));
+    if (hasEq(series)) list.push(rw('eq', 'EQ preset', 'audio', key('eq'), eqChoices(EQ_PRESETS - 1)));
     list.push(rw('act', 'ACT Sync', 'sync', key('act'), { type: 'boolean', labels: { true: 'Syncing', false: 'Start' } }));
     list.push(ro('id', 'ID', 'about'), ro('series', 'Series', 'about'), ro('firmware', 'Firmware', 'about'), ro('band', 'Band', 'about'));
+    // the receiver as a whole has nothing to set: every setting belongs to a channel
+    list.push(
+      { id: 'receiver', label: 'Receiver', group: 'connection', scope: 'device', access: 'readOnly', stateBinding: { key: 'deviceName' }, value: { type: 'string' } },
+      { id: 'port', label: 'Serial port and channel IDs', group: 'connection', scope: 'device', access: 'readOnly', stateBinding: { key: key('port') }, value: { type: 'string' } },
+    );
 
     // a channel whose own limits are known gets them
     this.channels.forEach((ch, i) => {
       const s = ch.s;
       const own = (id, value) => {
         const base = list.find((p) => p.id === id && p.channelIndex === undefined);
-        if (base) list.push({ ...base, channelIndex: i + 1, value: { ...base.value, ...value } });
+        if (base) list.push({ ...base, channelIndex: i + 1, value });
       };
-      if (s.bandStart && s.bandEnd) own('frequency', ch.range);
-      if (s.groups) own('group', { max: Math.min(MAX_GROUP, s.groups) });
-      if (s.squelchMax) own('squelch', { max: s.squelchMax });
-      if (hasEq(ch.series) && s.eqMax) own('eq', { max: Math.min(MAX_EQ, s.eqMax) });
+      if (s.bandStart && s.bandEnd) own('frequency', { type: 'number', ...ch.range, step: 0.025, unit: 'MHz' });
+      if (s.groups) own('group', groupChoices(Math.min(MAX_GROUP, s.groups)));
+      const most = s.channelsByGroup?.length ? Math.max(...s.channelsByGroup) : s.channelsInGroup;
+      if (most) own('channel', channelChoices(most));
+      if (s.squelchMax) own('squelch', squelchChoices(s.squelchMax));
+      if (hasEq(ch.series) && s.eqMax) own('eq', eqChoices(Math.min(MAX_EQ, s.eqMax)));
     });
     return list;
   }
@@ -238,7 +273,7 @@ export class Receiver {
       { id: 'rf', label: 'RF' },
     ];
     if (hasEq(this.model.series)) groups.push({ id: 'audio', label: 'Audio' });
-    groups.push({ id: 'sync', label: 'Transmitter' }, { id: 'about', label: 'About', collapsed: true });
+    groups.push({ id: 'sync', label: 'Transmitter' }, { id: 'about', label: 'About', collapsed: true }, { id: 'connection', label: 'Connection' });
     return groups;
   }
 
