@@ -1,0 +1,3058 @@
+{
+  "manifestVersion": 1,
+  "id": "mipro-act",
+  "name": "MIPRO ACT Receivers",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": "https://github.com/mbsound/soundbase-plugin-mipro",
+  "platforms": [
+    "darwin-arm64",
+    "darwin-x64",
+    "win32-x64"
+  ],
+  "maintainers": [
+    {
+      "name": "Matt Bell",
+      "email": "matt@mbsound.org"
+    }
+  ],
+  "contract": {
+    "core": "1.6",
+    "modules": {
+      "ChannelMonitoring": "1.3",
+      "PropertyControl": "1.1",
+      "SpectrumAnalyzer": "1.3"
+    }
+  },
+  "runtime": {
+    "type": "node",
+    "entrypoint": "main.js"
+  },
+  "deployment": [
+    "managed"
+  ],
+  "template": {
+    "name": "soundbase-plugin-template",
+    "version": "1.0.22"
+  },
+  "products": [
+    {
+      "deviceTypeId": "plugin:mipro-act/act-848",
+      "manufacturer": {
+        "id": "mipro",
+        "name": "MIPRO"
+      },
+      "model": {
+        "id": "act-848",
+        "name": "ACT-848",
+        "displayName": "ACT-848"
+      },
+      "family": {
+        "id": "mipro-act8",
+        "name": "ACT-800 Series"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "name": true,
+        "frequency": true,
+        "meters": true,
+        "mute": true,
+        "battery": true,
+        "spectrumAnalyzer": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 4,
+        "isSpectrumAnalyzer": true
+      },
+      "channelName": {
+        "maxLength": 6,
+        "allowsSpaces": true,
+        "allowedChars": "^[\\x20-\\x7E]*$"
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.rfA",
+            "metric": "RF_LEVEL",
+            "label": "RF",
+            "scale": {
+              "min": 0,
+              "max": 60,
+              "steps": 12
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.af",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 6,
+              "steps": 6
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf1",
+            "metric": "RF_LEVEL",
+            "label": "A",
+            "visibleWhen": {
+              "bind": "x.mipro-act.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "mute",
+            "label": "Mute"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.status",
+            "label": "Off",
+            "tone": "destructive",
+            "on": "offline",
+            "visibleWhen": {
+              "bind": "x.mipro-act.status",
+              "equals": "offline"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.act",
+            "label": "ACT",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.mipro-act.act",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.preset",
+            "label": "Preset",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.squelchText",
+            "label": "Squelch",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.antennaText",
+            "label": "Antenna",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.encryption",
+            "label": "Enc",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.mipro-act.encryption",
+              "equals": true
+            }
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer"
+          },
+          {
+            "type": "text",
+            "text": "Battery",
+            "region": "footer"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.id",
+            "label": "ID",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.firmware",
+            "label": "Firmware",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.band",
+            "label": "Band",
+            "format": "text",
+            "region": "detail"
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.mipro-act.port",
+            "label": "Port",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:mipro-act/act-828",
+      "manufacturer": {
+        "id": "mipro",
+        "name": "MIPRO"
+      },
+      "model": {
+        "id": "act-828",
+        "name": "ACT-828",
+        "displayName": "ACT-828"
+      },
+      "family": {
+        "id": "mipro-act8",
+        "name": "ACT-800 Series"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "name": true,
+        "frequency": true,
+        "meters": true,
+        "mute": true,
+        "battery": true,
+        "spectrumAnalyzer": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 2,
+        "isSpectrumAnalyzer": true
+      },
+      "channelName": {
+        "maxLength": 6,
+        "allowsSpaces": true,
+        "allowedChars": "^[\\x20-\\x7E]*$"
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.rfA",
+            "metric": "RF_LEVEL",
+            "label": "RF",
+            "scale": {
+              "min": 0,
+              "max": 60,
+              "steps": 12
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.af",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 6,
+              "steps": 6
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf1",
+            "metric": "RF_LEVEL",
+            "label": "A",
+            "visibleWhen": {
+              "bind": "x.mipro-act.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "mute",
+            "label": "Mute"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.status",
+            "label": "Off",
+            "tone": "destructive",
+            "on": "offline",
+            "visibleWhen": {
+              "bind": "x.mipro-act.status",
+              "equals": "offline"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.act",
+            "label": "ACT",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.mipro-act.act",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.preset",
+            "label": "Preset",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.squelchText",
+            "label": "Squelch",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.antennaText",
+            "label": "Antenna",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.encryption",
+            "label": "Enc",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.mipro-act.encryption",
+              "equals": true
+            }
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer"
+          },
+          {
+            "type": "text",
+            "text": "Battery",
+            "region": "footer"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.id",
+            "label": "ID",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.firmware",
+            "label": "Firmware",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.band",
+            "label": "Band",
+            "format": "text",
+            "region": "detail"
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.mipro-act.port",
+            "label": "Port",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:mipro-act/act-818",
+      "manufacturer": {
+        "id": "mipro",
+        "name": "MIPRO"
+      },
+      "model": {
+        "id": "act-818",
+        "name": "ACT-818",
+        "displayName": "ACT-818"
+      },
+      "family": {
+        "id": "mipro-act8",
+        "name": "ACT-800 Series"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "name": true,
+        "frequency": true,
+        "meters": true,
+        "mute": true,
+        "battery": true,
+        "spectrumAnalyzer": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 1,
+        "isSpectrumAnalyzer": true
+      },
+      "channelName": {
+        "maxLength": 6,
+        "allowsSpaces": true,
+        "allowedChars": "^[\\x20-\\x7E]*$"
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.rfA",
+            "metric": "RF_LEVEL",
+            "label": "RF",
+            "scale": {
+              "min": 0,
+              "max": 60,
+              "steps": 12
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.af",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 6,
+              "steps": 6
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf1",
+            "metric": "RF_LEVEL",
+            "label": "A",
+            "visibleWhen": {
+              "bind": "x.mipro-act.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "mute",
+            "label": "Mute"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.status",
+            "label": "Off",
+            "tone": "destructive",
+            "on": "offline",
+            "visibleWhen": {
+              "bind": "x.mipro-act.status",
+              "equals": "offline"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.act",
+            "label": "ACT",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.mipro-act.act",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.preset",
+            "label": "Preset",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.squelchText",
+            "label": "Squelch",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.antennaText",
+            "label": "Antenna",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.encryption",
+            "label": "Enc",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.mipro-act.encryption",
+              "equals": true
+            }
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer"
+          },
+          {
+            "type": "text",
+            "text": "Battery",
+            "region": "footer"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.id",
+            "label": "ID",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.firmware",
+            "label": "Firmware",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.band",
+            "label": "Band",
+            "format": "text",
+            "region": "detail"
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.mipro-act.port",
+            "label": "Port",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:mipro-act/act-747",
+      "manufacturer": {
+        "id": "mipro",
+        "name": "MIPRO"
+      },
+      "model": {
+        "id": "act-747",
+        "name": "ACT-747",
+        "displayName": "ACT-747"
+      },
+      "family": {
+        "id": "mipro-act7",
+        "name": "ACT-700 Series"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "name": true,
+        "frequency": true,
+        "meters": true,
+        "mute": true,
+        "battery": true,
+        "spectrumAnalyzer": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 4,
+        "isSpectrumAnalyzer": true
+      },
+      "channelName": {
+        "maxLength": 6,
+        "allowsSpaces": true,
+        "allowedChars": "^[\\x20-\\x7E]*$"
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.rfA",
+            "metric": "RF_LEVEL",
+            "label": "A",
+            "scale": {
+              "min": 0,
+              "max": 60,
+              "steps": 12
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.antennaA",
+            "metric": "DIVERSITY",
+            "label": "A",
+            "shape": "square",
+            "tone": "success",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.rfB",
+            "metric": "RF_LEVEL",
+            "label": "B",
+            "scale": {
+              "min": 0,
+              "max": 60,
+              "steps": 12
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.antennaB",
+            "metric": "DIVERSITY",
+            "label": "B",
+            "shape": "square",
+            "tone": "success",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.af",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 6,
+              "steps": 6
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf1",
+            "metric": "RF_LEVEL",
+            "label": "A",
+            "visibleWhen": {
+              "bind": "x.mipro-act.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf2",
+            "metric": "RF_LEVEL",
+            "label": "B",
+            "visibleWhen": {
+              "bind": "x.mipro-act.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "mute",
+            "label": "Mute"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.status",
+            "label": "Off",
+            "tone": "destructive",
+            "on": "offline",
+            "visibleWhen": {
+              "bind": "x.mipro-act.status",
+              "equals": "offline"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.act",
+            "label": "ACT",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.mipro-act.act",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.preset",
+            "label": "Preset",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.squelchText",
+            "label": "Squelch",
+            "format": "text"
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer"
+          },
+          {
+            "type": "text",
+            "text": "Battery",
+            "region": "footer"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.id",
+            "label": "ID",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.firmware",
+            "label": "Firmware",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.band",
+            "label": "Band",
+            "format": "text",
+            "region": "detail"
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.mipro-act.port",
+            "label": "Port",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:mipro-act/act-727",
+      "manufacturer": {
+        "id": "mipro",
+        "name": "MIPRO"
+      },
+      "model": {
+        "id": "act-727",
+        "name": "ACT-727",
+        "displayName": "ACT-727"
+      },
+      "family": {
+        "id": "mipro-act7",
+        "name": "ACT-700 Series"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "name": true,
+        "frequency": true,
+        "meters": true,
+        "mute": true,
+        "battery": true,
+        "spectrumAnalyzer": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 2,
+        "isSpectrumAnalyzer": true
+      },
+      "channelName": {
+        "maxLength": 6,
+        "allowsSpaces": true,
+        "allowedChars": "^[\\x20-\\x7E]*$"
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.rfA",
+            "metric": "RF_LEVEL",
+            "label": "A",
+            "scale": {
+              "min": 0,
+              "max": 60,
+              "steps": 12
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.antennaA",
+            "metric": "DIVERSITY",
+            "label": "A",
+            "shape": "square",
+            "tone": "success",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.rfB",
+            "metric": "RF_LEVEL",
+            "label": "B",
+            "scale": {
+              "min": 0,
+              "max": 60,
+              "steps": 12
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.antennaB",
+            "metric": "DIVERSITY",
+            "label": "B",
+            "shape": "square",
+            "tone": "success",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.af",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 6,
+              "steps": 6
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf1",
+            "metric": "RF_LEVEL",
+            "label": "A",
+            "visibleWhen": {
+              "bind": "x.mipro-act.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf2",
+            "metric": "RF_LEVEL",
+            "label": "B",
+            "visibleWhen": {
+              "bind": "x.mipro-act.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "mute",
+            "label": "Mute"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.status",
+            "label": "Off",
+            "tone": "destructive",
+            "on": "offline",
+            "visibleWhen": {
+              "bind": "x.mipro-act.status",
+              "equals": "offline"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.act",
+            "label": "ACT",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.mipro-act.act",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.preset",
+            "label": "Preset",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.squelchText",
+            "label": "Squelch",
+            "format": "text"
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer"
+          },
+          {
+            "type": "text",
+            "text": "Battery",
+            "region": "footer"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.id",
+            "label": "ID",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.firmware",
+            "label": "Firmware",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.band",
+            "label": "Band",
+            "format": "text",
+            "region": "detail"
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.mipro-act.port",
+            "label": "Port",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:mipro-act/act-646",
+      "manufacturer": {
+        "id": "mipro",
+        "name": "MIPRO"
+      },
+      "model": {
+        "id": "act-646",
+        "name": "ACT-646",
+        "displayName": "ACT-646"
+      },
+      "family": {
+        "id": "mipro-act6",
+        "name": "ACT-600 Series"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "name": true,
+        "frequency": true,
+        "meters": true,
+        "mute": true,
+        "battery": true,
+        "spectrumAnalyzer": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 4,
+        "isSpectrumAnalyzer": true
+      },
+      "channelName": {
+        "maxLength": 6,
+        "allowsSpaces": true,
+        "allowedChars": "^[\\x20-\\x7E]*$"
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.rfA",
+            "metric": "RF_LEVEL",
+            "label": "RF",
+            "scale": {
+              "min": 0,
+              "max": 60,
+              "steps": 12
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.af",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 6,
+              "steps": 6
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf1",
+            "metric": "RF_LEVEL",
+            "label": "A",
+            "visibleWhen": {
+              "bind": "x.mipro-act.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "mute",
+            "label": "Mute"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.status",
+            "label": "Off",
+            "tone": "destructive",
+            "on": "offline",
+            "visibleWhen": {
+              "bind": "x.mipro-act.status",
+              "equals": "offline"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.act",
+            "label": "ACT",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.mipro-act.act",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.preset",
+            "label": "Preset",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.squelchText",
+            "label": "Squelch",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.antennaText",
+            "label": "Antenna",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.encryption",
+            "label": "Enc",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.mipro-act.encryption",
+              "equals": true
+            }
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer"
+          },
+          {
+            "type": "text",
+            "text": "Battery",
+            "region": "footer"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.id",
+            "label": "ID",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.firmware",
+            "label": "Firmware",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.band",
+            "label": "Band",
+            "format": "text",
+            "region": "detail"
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.mipro-act.port",
+            "label": "Port",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:mipro-act/act-626",
+      "manufacturer": {
+        "id": "mipro",
+        "name": "MIPRO"
+      },
+      "model": {
+        "id": "act-626",
+        "name": "ACT-626",
+        "displayName": "ACT-626"
+      },
+      "family": {
+        "id": "mipro-act6",
+        "name": "ACT-600 Series"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "name": true,
+        "frequency": true,
+        "meters": true,
+        "mute": true,
+        "battery": true,
+        "spectrumAnalyzer": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 2,
+        "isSpectrumAnalyzer": true
+      },
+      "channelName": {
+        "maxLength": 6,
+        "allowsSpaces": true,
+        "allowedChars": "^[\\x20-\\x7E]*$"
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.rfA",
+            "metric": "RF_LEVEL",
+            "label": "RF",
+            "scale": {
+              "min": 0,
+              "max": 60,
+              "steps": 12
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.af",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 6,
+              "steps": 6
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf1",
+            "metric": "RF_LEVEL",
+            "label": "A",
+            "visibleWhen": {
+              "bind": "x.mipro-act.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "mute",
+            "label": "Mute"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.status",
+            "label": "Off",
+            "tone": "destructive",
+            "on": "offline",
+            "visibleWhen": {
+              "bind": "x.mipro-act.status",
+              "equals": "offline"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.act",
+            "label": "ACT",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.mipro-act.act",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.preset",
+            "label": "Preset",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.squelchText",
+            "label": "Squelch",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.antennaText",
+            "label": "Antenna",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.encryption",
+            "label": "Enc",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.mipro-act.encryption",
+              "equals": true
+            }
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer"
+          },
+          {
+            "type": "text",
+            "text": "Battery",
+            "region": "footer"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.id",
+            "label": "ID",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.firmware",
+            "label": "Firmware",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.band",
+            "label": "Band",
+            "format": "text",
+            "region": "detail"
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.mipro-act.port",
+            "label": "Port",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:mipro-act/act-616",
+      "manufacturer": {
+        "id": "mipro",
+        "name": "MIPRO"
+      },
+      "model": {
+        "id": "act-616",
+        "name": "ACT-616",
+        "displayName": "ACT-616"
+      },
+      "family": {
+        "id": "mipro-act6",
+        "name": "ACT-600 Series"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "name": true,
+        "frequency": true,
+        "meters": true,
+        "mute": true,
+        "battery": true,
+        "spectrumAnalyzer": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 1,
+        "isSpectrumAnalyzer": true
+      },
+      "channelName": {
+        "maxLength": 6,
+        "allowsSpaces": true,
+        "allowedChars": "^[\\x20-\\x7E]*$"
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.rfA",
+            "metric": "RF_LEVEL",
+            "label": "RF",
+            "scale": {
+              "min": 0,
+              "max": 60,
+              "steps": 12
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.af",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 6,
+              "steps": 6
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf1",
+            "metric": "RF_LEVEL",
+            "label": "A",
+            "visibleWhen": {
+              "bind": "x.mipro-act.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "mute",
+            "label": "Mute"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.status",
+            "label": "Off",
+            "tone": "destructive",
+            "on": "offline",
+            "visibleWhen": {
+              "bind": "x.mipro-act.status",
+              "equals": "offline"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.act",
+            "label": "ACT",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.mipro-act.act",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.preset",
+            "label": "Preset",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.squelchText",
+            "label": "Squelch",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.antennaText",
+            "label": "Antenna",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.encryption",
+            "label": "Enc",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.mipro-act.encryption",
+              "equals": true
+            }
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer"
+          },
+          {
+            "type": "text",
+            "text": "Battery",
+            "region": "footer"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.id",
+            "label": "ID",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.firmware",
+            "label": "Firmware",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.band",
+            "label": "Band",
+            "format": "text",
+            "region": "detail"
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.mipro-act.port",
+            "label": "Port",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:mipro-act/act-545",
+      "manufacturer": {
+        "id": "mipro",
+        "name": "MIPRO"
+      },
+      "model": {
+        "id": "act-545",
+        "name": "ACT-545",
+        "displayName": "ACT-545"
+      },
+      "family": {
+        "id": "mipro-act5",
+        "name": "ACT-500 Series"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "name": true,
+        "frequency": true,
+        "meters": true,
+        "mute": true,
+        "battery": true,
+        "spectrumAnalyzer": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 4,
+        "isSpectrumAnalyzer": true
+      },
+      "channelName": {
+        "maxLength": 6,
+        "allowsSpaces": true,
+        "allowedChars": "^[\\x20-\\x7E]*$"
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.rfA",
+            "metric": "RF_LEVEL",
+            "label": "A",
+            "scale": {
+              "min": 0,
+              "max": 60,
+              "steps": 12
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.antennaA",
+            "metric": "DIVERSITY",
+            "label": "A",
+            "shape": "square",
+            "tone": "success",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.rfB",
+            "metric": "RF_LEVEL",
+            "label": "B",
+            "scale": {
+              "min": 0,
+              "max": 60,
+              "steps": 12
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.antennaB",
+            "metric": "DIVERSITY",
+            "label": "B",
+            "shape": "square",
+            "tone": "success",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.af",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 6,
+              "steps": 6
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf1",
+            "metric": "RF_LEVEL",
+            "label": "A",
+            "visibleWhen": {
+              "bind": "x.mipro-act.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf2",
+            "metric": "RF_LEVEL",
+            "label": "B",
+            "visibleWhen": {
+              "bind": "x.mipro-act.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "mute",
+            "label": "Mute"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.status",
+            "label": "Off",
+            "tone": "destructive",
+            "on": "offline",
+            "visibleWhen": {
+              "bind": "x.mipro-act.status",
+              "equals": "offline"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.act",
+            "label": "ACT",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.mipro-act.act",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.preset",
+            "label": "Preset",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.squelchText",
+            "label": "Squelch",
+            "format": "text"
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer"
+          },
+          {
+            "type": "text",
+            "text": "Battery",
+            "region": "footer"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.id",
+            "label": "ID",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.firmware",
+            "label": "Firmware",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.band",
+            "label": "Band",
+            "format": "text",
+            "region": "detail"
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.mipro-act.port",
+            "label": "Port",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:mipro-act/act-525",
+      "manufacturer": {
+        "id": "mipro",
+        "name": "MIPRO"
+      },
+      "model": {
+        "id": "act-525",
+        "name": "ACT-525",
+        "displayName": "ACT-525"
+      },
+      "family": {
+        "id": "mipro-act5",
+        "name": "ACT-500 Series"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "name": true,
+        "frequency": true,
+        "meters": true,
+        "mute": true,
+        "battery": true,
+        "spectrumAnalyzer": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 2,
+        "isSpectrumAnalyzer": true
+      },
+      "channelName": {
+        "maxLength": 6,
+        "allowsSpaces": true,
+        "allowedChars": "^[\\x20-\\x7E]*$"
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.rfA",
+            "metric": "RF_LEVEL",
+            "label": "A",
+            "scale": {
+              "min": 0,
+              "max": 60,
+              "steps": 12
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.antennaA",
+            "metric": "DIVERSITY",
+            "label": "A",
+            "shape": "square",
+            "tone": "success",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.rfB",
+            "metric": "RF_LEVEL",
+            "label": "B",
+            "scale": {
+              "min": 0,
+              "max": 60,
+              "steps": 12
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.antennaB",
+            "metric": "DIVERSITY",
+            "label": "B",
+            "shape": "square",
+            "tone": "success",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.af",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 6,
+              "steps": 6
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf1",
+            "metric": "RF_LEVEL",
+            "label": "A",
+            "visibleWhen": {
+              "bind": "x.mipro-act.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf2",
+            "metric": "RF_LEVEL",
+            "label": "B",
+            "visibleWhen": {
+              "bind": "x.mipro-act.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "mute",
+            "label": "Mute"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.status",
+            "label": "Off",
+            "tone": "destructive",
+            "on": "offline",
+            "visibleWhen": {
+              "bind": "x.mipro-act.status",
+              "equals": "offline"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.act",
+            "label": "ACT",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.mipro-act.act",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.preset",
+            "label": "Preset",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.squelchText",
+            "label": "Squelch",
+            "format": "text"
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer"
+          },
+          {
+            "type": "text",
+            "text": "Battery",
+            "region": "footer"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.id",
+            "label": "ID",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.firmware",
+            "label": "Firmware",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.band",
+            "label": "Band",
+            "format": "text",
+            "region": "detail"
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.mipro-act.port",
+            "label": "Port",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:mipro-act/act-515",
+      "manufacturer": {
+        "id": "mipro",
+        "name": "MIPRO"
+      },
+      "model": {
+        "id": "act-515",
+        "name": "ACT-515",
+        "displayName": "ACT-515"
+      },
+      "family": {
+        "id": "mipro-act5",
+        "name": "ACT-500 Series"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "name": true,
+        "frequency": true,
+        "meters": true,
+        "mute": true,
+        "battery": true,
+        "spectrumAnalyzer": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 1,
+        "isSpectrumAnalyzer": true
+      },
+      "channelName": {
+        "maxLength": 6,
+        "allowsSpaces": true,
+        "allowedChars": "^[\\x20-\\x7E]*$"
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.rfA",
+            "metric": "RF_LEVEL",
+            "label": "A",
+            "scale": {
+              "min": 0,
+              "max": 60,
+              "steps": 12
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.antennaA",
+            "metric": "DIVERSITY",
+            "label": "A",
+            "shape": "square",
+            "tone": "success",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.rfB",
+            "metric": "RF_LEVEL",
+            "label": "B",
+            "scale": {
+              "min": 0,
+              "max": 60,
+              "steps": 12
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.antennaB",
+            "metric": "DIVERSITY",
+            "label": "B",
+            "shape": "square",
+            "tone": "success",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.af",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 6,
+              "steps": 6
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf1",
+            "metric": "RF_LEVEL",
+            "label": "A",
+            "visibleWhen": {
+              "bind": "x.mipro-act.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf2",
+            "metric": "RF_LEVEL",
+            "label": "B",
+            "visibleWhen": {
+              "bind": "x.mipro-act.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "mute",
+            "label": "Mute"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.status",
+            "label": "Off",
+            "tone": "destructive",
+            "on": "offline",
+            "visibleWhen": {
+              "bind": "x.mipro-act.status",
+              "equals": "offline"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.act",
+            "label": "ACT",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.mipro-act.act",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.preset",
+            "label": "Preset",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.squelchText",
+            "label": "Squelch",
+            "format": "text"
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer"
+          },
+          {
+            "type": "text",
+            "text": "Battery",
+            "region": "footer"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.id",
+            "label": "ID",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.firmware",
+            "label": "Firmware",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.band",
+            "label": "Band",
+            "format": "text",
+            "region": "detail"
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.mipro-act.port",
+            "label": "Port",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:mipro-act/act8-channel",
+      "manufacturer": {
+        "id": "mipro",
+        "name": "MIPRO"
+      },
+      "model": {
+        "id": "act8-channel",
+        "name": "ACT-800 Series",
+        "displayName": "ACT-800 Series channel"
+      },
+      "family": {
+        "id": "mipro-act8",
+        "name": "ACT-800 Series"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "name": true,
+        "frequency": true,
+        "meters": true,
+        "mute": true,
+        "battery": true,
+        "spectrumAnalyzer": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 1,
+        "isSpectrumAnalyzer": true
+      },
+      "channelName": {
+        "maxLength": 6,
+        "allowsSpaces": true,
+        "allowedChars": "^[\\x20-\\x7E]*$"
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.rfA",
+            "metric": "RF_LEVEL",
+            "label": "RF",
+            "scale": {
+              "min": 0,
+              "max": 60,
+              "steps": 12
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.af",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 6,
+              "steps": 6
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf1",
+            "metric": "RF_LEVEL",
+            "label": "A",
+            "visibleWhen": {
+              "bind": "x.mipro-act.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "mute",
+            "label": "Mute"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.status",
+            "label": "Off",
+            "tone": "destructive",
+            "on": "offline",
+            "visibleWhen": {
+              "bind": "x.mipro-act.status",
+              "equals": "offline"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.act",
+            "label": "ACT",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.mipro-act.act",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.preset",
+            "label": "Preset",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.squelchText",
+            "label": "Squelch",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.antennaText",
+            "label": "Antenna",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.encryption",
+            "label": "Enc",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.mipro-act.encryption",
+              "equals": true
+            }
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer"
+          },
+          {
+            "type": "text",
+            "text": "Battery",
+            "region": "footer"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.id",
+            "label": "ID",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.firmware",
+            "label": "Firmware",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.band",
+            "label": "Band",
+            "format": "text",
+            "region": "detail"
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.mipro-act.port",
+            "label": "Port",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:mipro-act/act7-channel",
+      "manufacturer": {
+        "id": "mipro",
+        "name": "MIPRO"
+      },
+      "model": {
+        "id": "act7-channel",
+        "name": "ACT-700 Series",
+        "displayName": "ACT-700 Series channel"
+      },
+      "family": {
+        "id": "mipro-act7",
+        "name": "ACT-700 Series"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "name": true,
+        "frequency": true,
+        "meters": true,
+        "mute": true,
+        "battery": true,
+        "spectrumAnalyzer": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 1,
+        "isSpectrumAnalyzer": true
+      },
+      "channelName": {
+        "maxLength": 6,
+        "allowsSpaces": true,
+        "allowedChars": "^[\\x20-\\x7E]*$"
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.rfA",
+            "metric": "RF_LEVEL",
+            "label": "A",
+            "scale": {
+              "min": 0,
+              "max": 60,
+              "steps": 12
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.antennaA",
+            "metric": "DIVERSITY",
+            "label": "A",
+            "shape": "square",
+            "tone": "success",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.rfB",
+            "metric": "RF_LEVEL",
+            "label": "B",
+            "scale": {
+              "min": 0,
+              "max": 60,
+              "steps": 12
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.antennaB",
+            "metric": "DIVERSITY",
+            "label": "B",
+            "shape": "square",
+            "tone": "success",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.af",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 6,
+              "steps": 6
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf1",
+            "metric": "RF_LEVEL",
+            "label": "A",
+            "visibleWhen": {
+              "bind": "x.mipro-act.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf2",
+            "metric": "RF_LEVEL",
+            "label": "B",
+            "visibleWhen": {
+              "bind": "x.mipro-act.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "mute",
+            "label": "Mute"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.status",
+            "label": "Off",
+            "tone": "destructive",
+            "on": "offline",
+            "visibleWhen": {
+              "bind": "x.mipro-act.status",
+              "equals": "offline"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.act",
+            "label": "ACT",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.mipro-act.act",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.preset",
+            "label": "Preset",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.squelchText",
+            "label": "Squelch",
+            "format": "text"
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer"
+          },
+          {
+            "type": "text",
+            "text": "Battery",
+            "region": "footer"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.id",
+            "label": "ID",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.firmware",
+            "label": "Firmware",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.band",
+            "label": "Band",
+            "format": "text",
+            "region": "detail"
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.mipro-act.port",
+            "label": "Port",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:mipro-act/act6-channel",
+      "manufacturer": {
+        "id": "mipro",
+        "name": "MIPRO"
+      },
+      "model": {
+        "id": "act6-channel",
+        "name": "ACT-600 Series",
+        "displayName": "ACT-600 Series channel"
+      },
+      "family": {
+        "id": "mipro-act6",
+        "name": "ACT-600 Series"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "name": true,
+        "frequency": true,
+        "meters": true,
+        "mute": true,
+        "battery": true,
+        "spectrumAnalyzer": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 1,
+        "isSpectrumAnalyzer": true
+      },
+      "channelName": {
+        "maxLength": 6,
+        "allowsSpaces": true,
+        "allowedChars": "^[\\x20-\\x7E]*$"
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.rfA",
+            "metric": "RF_LEVEL",
+            "label": "RF",
+            "scale": {
+              "min": 0,
+              "max": 60,
+              "steps": 12
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.af",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 6,
+              "steps": 6
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf1",
+            "metric": "RF_LEVEL",
+            "label": "A",
+            "visibleWhen": {
+              "bind": "x.mipro-act.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "mute",
+            "label": "Mute"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.status",
+            "label": "Off",
+            "tone": "destructive",
+            "on": "offline",
+            "visibleWhen": {
+              "bind": "x.mipro-act.status",
+              "equals": "offline"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.act",
+            "label": "ACT",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.mipro-act.act",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.preset",
+            "label": "Preset",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.squelchText",
+            "label": "Squelch",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.antennaText",
+            "label": "Antenna",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.encryption",
+            "label": "Enc",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.mipro-act.encryption",
+              "equals": true
+            }
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer"
+          },
+          {
+            "type": "text",
+            "text": "Battery",
+            "region": "footer"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.id",
+            "label": "ID",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.firmware",
+            "label": "Firmware",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.band",
+            "label": "Band",
+            "format": "text",
+            "region": "detail"
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.mipro-act.port",
+            "label": "Port",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          }
+        ]
+      }
+    },
+    {
+      "deviceTypeId": "plugin:mipro-act/act5-channel",
+      "manufacturer": {
+        "id": "mipro",
+        "name": "MIPRO"
+      },
+      "model": {
+        "id": "act5-channel",
+        "name": "ACT-500 Series",
+        "displayName": "ACT-500 Series channel"
+      },
+      "family": {
+        "id": "mipro-act5",
+        "name": "ACT-500 Series"
+      },
+      "capabilities": {
+        "deviceProperties": true,
+        "name": true,
+        "frequency": true,
+        "meters": true,
+        "mute": true,
+        "battery": true,
+        "spectrumAnalyzer": true
+      },
+      "traits": {
+        "isReceiver": true,
+        "isRackDevice": true,
+        "channelCount": 1,
+        "isSpectrumAnalyzer": true
+      },
+      "channelName": {
+        "maxLength": 6,
+        "allowsSpaces": true,
+        "allowedChars": "^[\\x20-\\x7E]*$"
+      },
+      "layout": {
+        "meterStyle": "bar",
+        "channel": [
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.rfA",
+            "metric": "RF_LEVEL",
+            "label": "A",
+            "scale": {
+              "min": 0,
+              "max": 60,
+              "steps": 12
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.antennaA",
+            "metric": "DIVERSITY",
+            "label": "A",
+            "shape": "square",
+            "tone": "success",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.rfB",
+            "metric": "RF_LEVEL",
+            "label": "B",
+            "scale": {
+              "min": 0,
+              "max": 60,
+              "steps": 12
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.antennaB",
+            "metric": "DIVERSITY",
+            "label": "B",
+            "shape": "square",
+            "tone": "success",
+            "scale": {
+              "min": 0,
+              "max": 1,
+              "steps": 1
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "x.mipro-act.af",
+            "metric": "AUDIO_LEVEL",
+            "label": "AF",
+            "scale": {
+              "min": 0,
+              "max": 6,
+              "steps": 6
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf1",
+            "metric": "RF_LEVEL",
+            "label": "A",
+            "visibleWhen": {
+              "bind": "x.mipro-act.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "meter",
+            "bind": "meters.rf2",
+            "metric": "RF_LEVEL",
+            "label": "B",
+            "visibleWhen": {
+              "bind": "x.mipro-act.timelineOnly",
+              "equals": true
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "mute",
+            "label": "Mute"
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.status",
+            "label": "Off",
+            "tone": "destructive",
+            "on": "offline",
+            "visibleWhen": {
+              "bind": "x.mipro-act.status",
+              "equals": "offline"
+            }
+          },
+          {
+            "type": "indicator",
+            "bind": "x.mipro-act.act",
+            "label": "ACT",
+            "tone": "info",
+            "visibleWhen": {
+              "bind": "x.mipro-act.act",
+              "equals": true
+            }
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.preset",
+            "label": "Preset",
+            "format": "text"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.squelchText",
+            "label": "Squelch",
+            "format": "text"
+          },
+          {
+            "type": "battery",
+            "bind": "battery",
+            "region": "footer"
+          },
+          {
+            "type": "text",
+            "text": "Battery",
+            "region": "footer"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.id",
+            "label": "ID",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.firmware",
+            "label": "Firmware",
+            "format": "text",
+            "region": "detail"
+          },
+          {
+            "type": "value",
+            "bind": "x.mipro-act.band",
+            "label": "Band",
+            "format": "text",
+            "region": "detail"
+          }
+        ],
+        "device": [
+          {
+            "type": "value",
+            "bind": "x.mipro-act.port",
+            "label": "Port",
+            "format": "text"
+          },
+          {
+            "type": "indicator",
+            "bind": "connection.connected",
+            "label": "Link",
+            "tone": "success"
+          }
+        ]
+      }
+    }
+  ],
+  "pluginConfigFields": [
+    {
+      "id": "discoveryNote",
+      "type": "static-text",
+      "label": "MIPRO ACT-800, ACT-700, ACT-600 and ACT-500 series receivers are reached through a MIPRO DVU interface on a USB port of this computer. Every receiver channel needs an ID of its own (01 to 64), set on the receiver. While a receiver is connected here its front panel is locked. The port takes one controller at a time: close MIPRO Wireless Console first."
+    },
+    {
+      "id": "portDiscovery",
+      "type": "checkbox",
+      "label": "Search USB serial ports for receivers",
+      "default": true,
+      "help": "Every USB serial adapter on this computer is opened and asked for MIPRO receivers. Turn this off if another device on a USB serial port must not be spoken to, and add receivers by hand with their serial port and IDs."
+    },
+    {
+      "id": "simulate",
+      "type": "checkbox",
+      "label": "Simulated receivers (for checking settings and card layouts)",
+      "default": false,
+      "help": "Adds one simulated receiver for every supported product, each at its own address starting 127.0.50.1, so every card and settings dialog can be looked at with nothing attached."
+    },
+    {
+      "id": "meterIntervalMs",
+      "type": "number",
+      "label": "Meter interval",
+      "unit": "ms",
+      "default": 100,
+      "min": 20,
+      "max": 5000,
+      "step": 10,
+      "help": "How long after a channel's level reading the next one is asked for."
+    },
+    {
+      "id": "refreshIntervalMs",
+      "type": "number",
+      "label": "Refresh interval",
+      "unit": "ms",
+      "default": 5000,
+      "min": 1000,
+      "max": 60000,
+      "step": 500,
+      "help": "How often every channel's settings are read again."
+    }
+  ],
+  "stateKeys": [
+    "connection",
+    "deviceName",
+    "channelName",
+    "frequency",
+    "mute",
+    "meters",
+    "battery",
+    {
+      "key": "x.mipro-act.port",
+      "scope": "device",
+      "op": "replace"
+    },
+    {
+      "key": "x.mipro-act.rfA",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.mipro-act.rfB",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.mipro-act.antennaA",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.mipro-act.antennaB",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.mipro-act.antennaText",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.mipro-act.af",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.mipro-act.timelineOnly",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.mipro-act.status",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.mipro-act.act",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.mipro-act.locate",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.mipro-act.preset",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.mipro-act.squelchText",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.mipro-act.encryption",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.mipro-act.id",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.mipro-act.firmware",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.mipro-act.band",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.mipro-act.series",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.mipro-act.group",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.mipro-act.channel",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.mipro-act.squelch",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.mipro-act.eq",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.mipro-act.antenna",
+      "scope": "channel",
+      "op": "merge"
+    },
+    {
+      "key": "x.mipro-act.locked",
+      "scope": "channel",
+      "op": "merge"
+    }
+  ],
+  "deviceConfigFields": [
+    {
+      "id": "serialPath",
+      "manualOnly": true,
+      "type": "textinput",
+      "label": "Serial port",
+      "help": "The port of the MIPRO DVU interface: /dev/cu.usbserial… on a Mac, COM5 on Windows."
+    },
+    {
+      "id": "address",
+      "manualOnly": true,
+      "type": "number",
+      "label": "Channel 1 ID",
+      "min": 1,
+      "max": 64,
+      "step": 1,
+      "help": "The ID set on the receiver's first channel, 1 to 64."
+    },
+    {
+      "id": "address2",
+      "manualOnly": true,
+      "type": "number",
+      "label": "Channel 2 ID",
+      "min": 1,
+      "max": 64,
+      "step": 1,
+      "help": "Leave empty when it is the ID after channel 1's. Not used by a one-channel receiver."
+    },
+    {
+      "id": "address3",
+      "manualOnly": true,
+      "type": "number",
+      "label": "Channel 3 ID",
+      "min": 1,
+      "max": 64,
+      "step": 1,
+      "help": "Leave empty when it is the ID after channel 2's. Only used by a four-channel receiver."
+    },
+    {
+      "id": "address4",
+      "manualOnly": true,
+      "type": "number",
+      "label": "Channel 4 ID",
+      "min": 1,
+      "max": 64,
+      "step": 1,
+      "help": "Leave empty when it is the ID after channel 3's. Only used by a four-channel receiver."
+    }
+  ]
+}
