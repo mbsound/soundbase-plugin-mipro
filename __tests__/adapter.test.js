@@ -44,6 +44,12 @@ test('the manifest declares every product the adapter knows, and every state key
     const m = MODELS.find((x) => productId(x) === p.deviceTypeId);
     assert.equal(p.traits.channelCount, m.channels);
     assert.equal(p.manufacturer.name, 'MIPRO');
+    // a logo for each colour scheme, inside the plugin folder and small enough for SoundBase to take
+    for (const file of [p.manufacturer.logo.light, p.manufacturer.logo.dark]) {
+      const bytes = readFileSync(new URL(`../${file}`, import.meta.url));
+      assert.ok(bytes.length > 0 && bytes.length <= 64 * 1024, `${file} is ${bytes.length} bytes`);
+      assert.equal(bytes.subarray(1, 4).toString(), 'PNG');
+    }
   }
 });
 

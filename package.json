@@ -1,6 +1,6 @@
 {
   "name": "soundbase-plugin-mipro",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MIPRO ACT-800, ACT-700, ACT-600 and ACT-500 series receivers as SoundBase devices.",
   "license": "MIT",
   "type": "module",

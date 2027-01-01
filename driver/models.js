@@ -7,7 +7,11 @@
 import { SERIES, SERIES_NAME } from './wire.js';
 
 export const PLUGIN_ID = 'mipro-act';
-export const MANUFACTURER = { id: 'mipro', name: 'MIPRO' };
+export const MANUFACTURER = {
+  id: 'mipro', name: 'MIPRO',
+  // shown in the corner of each card: one file per colour scheme
+  logo: { light: 'logos/mipro-light.png', dark: 'logos/mipro-dark.png' },
+};
 
 const receiver = (name, series, channels) => ({ id: name.toLowerCase(), name, displayName: name, series, channels });
 const single = (series) => ({

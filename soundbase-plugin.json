@@ -2,7 +2,7 @@
   "manifestVersion": 1,
   "id": "mipro-act",
   "name": "MIPRO ACT Receivers",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "repository": "https://github.com/mbsound/soundbase-plugin-mipro",
   "platforms": [
@@ -40,7 +40,11 @@
       "deviceTypeId": "plugin:mipro-act/act-848",
       "manufacturer": {
         "id": "mipro",
-        "name": "MIPRO"
+        "name": "MIPRO",
+        "logo": {
+          "light": "logos/mipro-light.png",
+          "dark": "logos/mipro-dark.png"
+        }
       },
       "model": {
         "id": "act-848",
@@ -212,7 +216,11 @@
       "deviceTypeId": "plugin:mipro-act/act-828",
       "manufacturer": {
         "id": "mipro",
-        "name": "MIPRO"
+        "name": "MIPRO",
+        "logo": {
+          "light": "logos/mipro-light.png",
+          "dark": "logos/mipro-dark.png"
+        }
       },
       "model": {
         "id": "act-828",
@@ -384,7 +392,11 @@
       "deviceTypeId": "plugin:mipro-act/act-818",
       "manufacturer": {
         "id": "mipro",
-        "name": "MIPRO"
+        "name": "MIPRO",
+        "logo": {
+          "light": "logos/mipro-light.png",
+          "dark": "logos/mipro-dark.png"
+        }
       },
       "model": {
         "id": "act-818",
@@ -556,7 +568,11 @@
       "deviceTypeId": "plugin:mipro-act/act-747",
       "manufacturer": {
         "id": "mipro",
-        "name": "MIPRO"
+        "name": "MIPRO",
+        "logo": {
+          "light": "logos/mipro-light.png",
+          "dark": "logos/mipro-dark.png"
+        }
       },
       "model": {
         "id": "act-747",
@@ -759,7 +775,11 @@
       "deviceTypeId": "plugin:mipro-act/act-727",
       "manufacturer": {
         "id": "mipro",
-        "name": "MIPRO"
+        "name": "MIPRO",
+        "logo": {
+          "light": "logos/mipro-light.png",
+          "dark": "logos/mipro-dark.png"
+        }
       },
       "model": {
         "id": "act-727",
@@ -962,7 +982,11 @@
       "deviceTypeId": "plugin:mipro-act/act-646",
       "manufacturer": {
         "id": "mipro",
-        "name": "MIPRO"
+        "name": "MIPRO",
+        "logo": {
+          "light": "logos/mipro-light.png",
+          "dark": "logos/mipro-dark.png"
+        }
       },
       "model": {
         "id": "act-646",
@@ -1134,7 +1158,11 @@
       "deviceTypeId": "plugin:mipro-act/act-626",
       "manufacturer": {
         "id": "mipro",
-        "name": "MIPRO"
+        "name": "MIPRO",
+        "logo": {
+          "light": "logos/mipro-light.png",
+          "dark": "logos/mipro-dark.png"
+        }
       },
       "model": {
         "id": "act-626",
@@ -1306,7 +1334,11 @@
       "deviceTypeId": "plugin:mipro-act/act-616",
       "manufacturer": {
         "id": "mipro",
-        "name": "MIPRO"
+        "name": "MIPRO",
+        "logo": {
+          "light": "logos/mipro-light.png",
+          "dark": "logos/mipro-dark.png"
+        }
       },
       "model": {
         "id": "act-616",
@@ -1478,7 +1510,11 @@
       "deviceTypeId": "plugin:mipro-act/act-545",
       "manufacturer": {
         "id": "mipro",
-        "name": "MIPRO"
+        "name": "MIPRO",
+        "logo": {
+          "light": "logos/mipro-light.png",
+          "dark": "logos/mipro-dark.png"
+        }
       },
       "model": {
         "id": "act-545",
@@ -1681,7 +1717,11 @@
       "deviceTypeId": "plugin:mipro-act/act-525",
       "manufacturer": {
         "id": "mipro",
-        "name": "MIPRO"
+        "name": "MIPRO",
+        "logo": {
+          "light": "logos/mipro-light.png",
+          "dark": "logos/mipro-dark.png"
+        }
       },
       "model": {
         "id": "act-525",
@@ -1884,7 +1924,11 @@
       "deviceTypeId": "plugin:mipro-act/act-515",
       "manufacturer": {
         "id": "mipro",
-        "name": "MIPRO"
+        "name": "MIPRO",
+        "logo": {
+          "light": "logos/mipro-light.png",
+          "dark": "logos/mipro-dark.png"
+        }
       },
       "model": {
         "id": "act-515",
@@ -2087,7 +2131,11 @@
       "deviceTypeId": "plugin:mipro-act/act8-channel",
       "manufacturer": {
         "id": "mipro",
-        "name": "MIPRO"
+        "name": "MIPRO",
+        "logo": {
+          "light": "logos/mipro-light.png",
+          "dark": "logos/mipro-dark.png"
+        }
       },
       "model": {
         "id": "act8-channel",
@@ -2259,7 +2307,11 @@
       "deviceTypeId": "plugin:mipro-act/act7-channel",
       "manufacturer": {
         "id": "mipro",
-        "name": "MIPRO"
+        "name": "MIPRO",
+        "logo": {
+          "light": "logos/mipro-light.png",
+          "dark": "logos/mipro-dark.png"
+        }
       },
       "model": {
         "id": "act7-channel",
@@ -2462,7 +2514,11 @@
       "deviceTypeId": "plugin:mipro-act/act6-channel",
       "manufacturer": {
         "id": "mipro",
-        "name": "MIPRO"
+        "name": "MIPRO",
+        "logo": {
+          "light": "logos/mipro-light.png",
+          "dark": "logos/mipro-dark.png"
+        }
       },
       "model": {
         "id": "act6-channel",
@@ -2634,7 +2690,11 @@
       "deviceTypeId": "plugin:mipro-act/act5-channel",
       "manufacturer": {
         "id": "mipro",
-        "name": "MIPRO"
+        "name": "MIPRO",
+        "logo": {
+          "light": "logos/mipro-light.png",
+          "dark": "logos/mipro-dark.png"
+        }
       },
       "model": {
         "id": "act5-channel",
